@@ -1,21 +1,26 @@
-FROM node:12.18.1-alpine
+# syntax=docker/dockerfile:1
 
-# NOTE: The AVR toolchain (make, gcc-avr, avr-libc) has been removed along with
-# the server-side firmware compilation service, which was shut down permanently
-# for security reasons. The site is now a static-only archive: the Express
-# server only serves static files.
+# Build stage: bundle the frontend with browserify.
+#
+# NOTE: Node.js is only used at build time now. The Express server that used
+# to serve the site (and the AVR toolchain for server-side compilation) has
+# been removed; the site is a static archive served by nginx.
+FROM node:12.18.1-alpine AS build
 
-COPY src/package.json /src/package.json
+COPY package.json /src/package.json
 WORKDIR /src
 
 RUN npm install
 
-COPY src /src
+COPY . /src
+
+# The frontend requires src/const/local.json (gitignored dev config); create a
+# default if the build context doesn't have one.
+RUN test -f src/const/local.json || printf '{\n\t"PRESETS": "/presets/"\n}\n' > src/const/local.json
+
 RUN npm run deploy
 
-EXPOSE 80
+# Serve stage: nginx serves the bundled static output on port 80.
+FROM nginx:stable-alpine
 
-ENV PORT 80
-ENV STATIC /src/static
-
-ENTRYPOINT ["node", "/src/server/index.js"]
+COPY --from=build /src/static /usr/share/nginx/html

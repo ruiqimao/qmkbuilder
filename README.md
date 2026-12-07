@@ -16,7 +16,9 @@ The interface is preserved as a non-functional archive. Users can still design k
 
 The latest image of kbfirmware.com is available as a Docker image, available at https://hub.docker.com/repository/docker/ruiqimao/kbfirmware.
 
-By default, this image will use port 80. To use any other port, expose and set the `PORT` environment variable accordingly.
+The image is a multi-stage build: the frontend is bundled with Node.js at
+build time, and the resulting static files are served by nginx on port 80.
+No environment variables are required.
 
 ## Setup
 
