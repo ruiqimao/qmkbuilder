@@ -112,6 +112,16 @@ class Main extends React.Component {
 		const state = this.props.state;
 
 		return <div>
+			<div className='notice'>
+				The online firmware compilation service has been permanently shut down for
+				security reasons, as this site is no longer maintained. You can still design
+				and export your keyboard layouts here, and compile the firmware locally with
+				{' '}
+				<a href='https://docs.qmk.fm' target='_blank'>QMK</a>{' '}or use the official
+				{' '}
+				<a href='https://configurator.qmk.fm' target='_blank'>QMK Configurator</a>,
+				which compiles firmware entirely in your browser.
+			</div>
 			<h3>Upload Keyboard Firmware Builder configuration</h3>
 			<button
 				className='block'

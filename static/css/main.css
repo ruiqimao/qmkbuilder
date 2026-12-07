@@ -766,6 +766,23 @@ select {
 	text-align: center;
 }
 
+.notice {
+	width: 100%;
+	max-width: 500px;
+	margin: 0 auto 1.5rem auto;
+	padding: 0.7rem 1rem;
+	box-sizing: border-box;
+	background: #fdf8e8;
+	border: 1px solid #eaddb8;
+	border-radius: 0.2rem;
+	font-family: Hind;
+	font-weight: 400;
+	font-size: 0.85rem;
+	line-height: 1.4rem;
+	color: #666666;
+	text-align: left;
+}
+
 
 .footer {
 	text-align: center;
